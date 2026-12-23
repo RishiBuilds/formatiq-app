@@ -23,8 +23,8 @@ function GithubMark({ className }: { className?: string }) {
 }
 
 const NAV_LINKS = [
-  { id: "tool-section", label: "Tool" },
   { id: "how-it-works", label: "How it works" },
+  { id: "features", label: "Features" },
   { id: "faq", label: "FAQ" },
 ];
 
