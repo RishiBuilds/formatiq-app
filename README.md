@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="app/favicon.ico" width="40" height="40" alt="" align="center" />
+  <img src="app/favicon.ico" width="36" height="36" alt="" align="absmiddle" />
   Formatiq
 </h1>
 
