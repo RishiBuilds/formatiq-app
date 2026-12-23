@@ -229,6 +229,38 @@
   }
 }
 
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-duplicate {
+    display: none;
+  }
+}
+
 .font-unicode {
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     "Segoe UI Symbol", "Apple Symbols", Roboto, Helvetica, Arial, sans-serif;
