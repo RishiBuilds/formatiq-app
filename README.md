@@ -1,104 +1,78 @@
-<p align="center">
-  <img src="./app/favicon.ico" alt="Formatiq icon" width="48" height="48">
-</p>
+# Formatiq
 
-<h1 align="center">Formatiq</h1>
+Convert bold, italics, underline, strikethrough, and lists from ChatGPT, Claude, Gemini, or Notion into Unicode text in your browser.
 
-<p align="center">
-  <b>Paste formatted text. Get Unicode styling you can copy anywhere it's supported.</b><br>
-  A no-sign-up web app for text from ChatGPT, Claude, Gemini and Notion. Conversion runs in your browser.
-</p>
+## Problem
 
-<p align="center">
-  <img src="https://img.shields.io/badge/sign--up-not_required-2ea44f" alt="No sign-up required">
-  <img src="https://img.shields.io/badge/conversion-in_your_browser-0969da" alt="Conversion runs in your browser">
-  <img src="https://img.shields.io/badge/license-MIT-yellow" alt="MIT License">
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#keyboard-shortcuts">Shortcuts</a> ·
-  <a href="#setup">Setup</a> ·
-  <a href="#privacy">Privacy</a> ·
-  <a href="#limitations">Limitations</a>
-</p>
-
----
+Pasting formatted drafts from AI tools or note apps into plain-text fields strips bold, italic, underline, strikethrough, and list structure. Formatiq converts pasted HTML or Markdown into copyable Unicode text and plain-text list markers directly in the browser.
 
 ## Features
 
-|             | What you get                                                            |
-| ----------- | ----------------------------------------------------------------------- |
-| **Paste**   | Formatted text from ChatGPT, Claude, Gemini or Notion                   |
-| **Convert** | Bold, italic, underline, strikethrough, bullet lists and numbered lists |
-| **Edit**    | A toolbar and keyboard shortcuts                                        |
-| **Preview** | Converted text updates live                                             |
-| **Count**   | Output length against a 3,000-character post limit                      |
-| **Copy**    | Styled Unicode or plain text                                            |
-| **Save**    | A draft kept on your device, removable with **Clear**                   |
-| **Themes**  | Light and dark                                                          |
+- **Live mini converter** in the hero to test Markdown input without affecting your saved draft.
+- **Full editor workbench** accepting pasted HTML (sanitised before parsing) or Markdown plain text.
+- **Unicode formatting** for bold, italic, bold italic, underline, and strikethrough via toolbar buttons or keyboard shortcuts.
+- **Lists** converted to bullet (`•`) and numbered (`1.`) plain-text markers, including nested indentation.
+- **Protected tokens**: URLs, email addresses, `@mentions`, `#hashtags`, emoji, and non-Latin scripts are left unstyled.
+- **Plain-text fallbacks** for headings, code blocks, and tables (`|`-separated rows).
+- **Styled and plain-text copy** buttons with clipboard failure fallback guidance.
+- **Undo / redo history** and **local draft persistence** in `localStorage` with a **Clear** action.
+- **Character counter** displaying UTF-16 code units against a 3,000-character limit.
+- **Light and dark themes** via `next-themes` and accessible `radix-ui` controls.
+- **Reduced-motion support**, including a Pause/Play control on the supported-sources marquee.
 
-## How it works
+## Keyboard Shortcuts
 
-```mermaid
-flowchart LR
-    A["Paste"] --> B{"HTML present?"}
-    B -->|"Yes"| C["Sanitise and parse HTML"]
-    B -->|"No"| D["Parse Markdown from plain text"]
-    C --> E["Convert to Unicode"]
-    D --> E
-    E --> F["Preview and copy"]
-```
+Verified against `components/ToolSection.tsx`:
 
-- **Left unchanged:** URLs, emails, `@mentions`, `#hashtags`, emoji, Hindi and CJK text.
-- **Plain-text fallback:** headings, links, code and tables.
-- **Safe paste:** pasted HTML is sanitised before conversion and never rendered raw.
+| Action        | Windows / Linux                        | macOS                                |
+| ------------- | -------------------------------------- | ------------------------------------ |
+| Bold          | `Ctrl` + `B`                           | `Cmd` + `B`                          |
+| Italic        | `Ctrl` + `I`                           | `Cmd` + `I`                          |
+| Underline     | `Ctrl` + `U`                           | `Cmd` + `U`                          |
+| Strikethrough | `Ctrl` + `Shift` + `X`                 | `Cmd` + `Shift` + `X`                |
+| Undo          | `Ctrl` + `Z`                           | `Cmd` + `Z`                          |
+| Redo          | `Ctrl` + `Y` or `Ctrl` + `Shift` + `Z` | `Cmd` + `Y` or `Cmd` + `Shift` + `Z` |
 
-## Keyboard shortcuts
+## Tech Stack
 
-| Action        | Windows / Linux                                                                     | macOS                                                                             |
-| ------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Bold          | <kbd>Ctrl</kbd> + <kbd>B</kbd>                                                      | <kbd>Cmd</kbd> + <kbd>B</kbd>                                                     |
-| Italic        | <kbd>Ctrl</kbd> + <kbd>I</kbd>                                                      | <kbd>Cmd</kbd> + <kbd>I</kbd>                                                     |
-| Underline     | <kbd>Ctrl</kbd> + <kbd>U</kbd>                                                      | <kbd>Cmd</kbd> + <kbd>U</kbd>                                                     |
-| Strikethrough | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>                                   | <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>                                  |
-| Undo          | <kbd>Ctrl</kbd> + <kbd>Z</kbd>                                                      | <kbd>Cmd</kbd> + <kbd>Z</kbd>                                                     |
-| Redo          | <kbd>Ctrl</kbd> + <kbd>Y</kbd> or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | <kbd>Cmd</kbd> + <kbd>Y</kbd> or <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> |
+Versions from `package.json`:
 
-## Setup
+- **Framework:** `next` `16.5.3`, `react` `19.3.1`, `react-dom` `19.3.1`
+- **Styling & UI:** `tailwindcss` `4.3.3`, `tw-animate-css` `1.5.0`, `radix-ui` `1.9.1`, `lucide-react` `1.95.0`, `class-variance-authority` `0.7.1`, `clsx` `2.1.1`, `tailwind-merge` `3.7.3`
+- **Theming & Toasts:** `next-themes` `0.4.6`, `sonner` `2.0.8`
+- **Tooling:** `typescript` `^5`, `eslint` `^10`, `eslint-config-next` `16.5.3`, `vitest` `5.1.2`
 
-You need Node.js and npm.
+## Setup & Scripts
+
+Requires Node.js and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open <http://localhost:3000>.
+Open `http://localhost:3000`.
 
-| Script          | What it does                                    |
-| --------------- | ----------------------------------------------- |
-| `npm run test`  | Runs the tests                                  |
-| `npm run lint`  | Runs the linter                                 |
-| `npm run build` | Creates the production build                    |
-| `npm run start` | Serves the production build (run `build` first) |
+| Script          | Command      | Description                                                  |
+| --------------- | ------------ | ------------------------------------------------------------ |
+| `npm run dev`   | `next dev`   | Start the development server                                 |
+| `npm run lint`  | `eslint`     | Run ESLint                                                   |
+| `npm run build` | `next build` | Type-check and create the production build                   |
+| `npm run start` | `next start` | Serve the production build                                   |
+| `npm test`      | `vitest run` | Configured in `package.json` (no test files currently exist) |
 
 ## Privacy
 
-Conversion stays in the browser. Pasted content is not sent to a server.
+- All conversion runs locally in your browser; pasted content is not sent to a server.
+- Drafts are saved in `localStorage` on the current browser and device only.
+- Use **Clear** in the workbench to delete the saved draft and empty the editor.
 
-A draft may be saved in `localStorage` on this device. Use **Clear** to remove it and empty the editor.
+## Accessibility Note
 
-## Limitations
-
-- Google Docs paste is not supported or tested.
-- Styled Unicode can affect screen readers and search. Use it only when you want the visual formatting.
-- The character counter uses JavaScript UTF-16 code units (`string.length`). Whether LinkedIn counts styled Unicode the same way is unverified.
-- LinkedIn display, ranking and reach of converted posts have not been tested in this project.
-- The browser can block clipboard access. If copy fails, select the preview text and copy it manually.
-- Drafts stay on the current browser and device only.
+Styled Unicode characters can be misread by screen readers and missed by search. Use them sparingly for visual emphasis, or use the plain-text copy button when accessibility matters most.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+Licensed under the MIT License. See [LICENSE](LICENSE).
+
+Built by ✦ RISHI
