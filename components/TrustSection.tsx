@@ -1,45 +1,39 @@
 import {
   AlertTriangle,
-  Binary,
+  ClipboardPaste,
+  Copy,
   Eye,
-  Shield,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 
-type TrustStep = {
+type Step = {
   icon: LucideIcon;
   title: string;
   description: string;
   badgeClass: string;
 };
 
-const STEPS: TrustStep[] = [
+const STEPS: Step[] = [
   {
-    icon: Zap,
-    title: "Instant",
-    description: "No signup. Paste, edit, and copy in the browser.",
+    icon: ClipboardPaste,
+    title: "Paste",
+    description:
+      "Paste rich text from ChatGPT, Claude, Gemini or Notion, or type Markdown directly in the editor.",
     badgeClass: "bg-yellow text-accent-ink",
   },
   {
-    icon: Binary,
-    title: "Deterministic",
+    icon: Eye,
+    title: "Check",
     description:
-      "The same input always produces the same converted text. No model is used.",
+      "Review the converted Unicode preview, check the character count, and adjust emphasis or lists with the toolbar or shortcuts.",
     badgeClass: "bg-blue text-blue-ink",
   },
   {
-    icon: Eye,
-    title: "Preview first",
-    description: "The preview shows the converted text before you copy it.",
-    badgeClass: "bg-green text-accent-ink",
-  },
-  {
-    icon: Shield,
-    title: "Local drafts",
+    icon: Copy,
+    title: "Copy",
     description:
-      "Content stays in your browser. Drafts are saved in localStorage on this device and can be cleared.",
-    badgeClass: "bg-pink text-accent-ink",
+      "Copy the styled Unicode output or the plain-text version. Conversion runs in your browser and nothing is sent to a server.",
+    badgeClass: "bg-green text-accent-ink",
   },
 ];
 
@@ -59,45 +53,45 @@ export default function TrustSection() {
             id="how-it-works-heading"
             className="text-balance font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight text-foreground"
           >
-            Plain code. No black box.
+            Three steps. No account.
           </h2>
           <p className="text-pretty font-sans text-base leading-relaxed text-muted-foreground">
-            Formatiq maps formatted text into Unicode characters that look like
-            bold, italic, underlined, or struck-through text. Whether LinkedIn
-            displays those characters as intended has not been verified in this
-            project.
+            Formatiq maps formatted text into Unicode characters deterministically
+            in your browser.
           </p>
         </div>
 
-        <ol className="brutal-card divide-y-[3px] divide-border overflow-hidden bg-card">
+        <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, description, badgeClass }, index) => {
             const number = String(index + 1).padStart(2, "0");
 
             return (
               <li
                 key={title}
-                className="grid grid-cols-1 gap-3 p-5 sm:grid-cols-[auto_12rem_minmax(0,1fr)] sm:items-center sm:gap-6 sm:p-6"
+                className="brutal-card flex flex-col justify-between bg-card p-5 sm:p-6"
               >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-[4px] border-[3px] border-border font-mono text-sm font-bold tabular-nums ${badgeClass}`}
-                  >
-                    {number}
-                  </span>
-                  <Icon
-                    className="size-5 shrink-0 text-foreground"
-                    strokeWidth={2.5}
-                    aria-hidden="true"
-                  />
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-[4px] border-[3px] border-border font-mono text-sm font-bold tabular-nums ${badgeClass}`}
+                    >
+                      {number}
+                    </span>
+                    <Icon
+                      className="size-5 shrink-0 text-foreground"
+                      strokeWidth={2.5}
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-foreground">
+                    {title}
+                  </h3>
+
+                  <p className="mt-2.5 text-pretty font-sans text-base leading-relaxed text-muted-foreground">
+                    {description}
+                  </p>
                 </div>
-
-                <h3 className="font-display text-xl font-extrabold leading-tight text-foreground">
-                  {title}
-                </h3>
-
-                <p className="text-pretty font-sans text-base leading-relaxed text-muted-foreground">
-                  {description}
-                </p>
               </li>
             );
           })}
