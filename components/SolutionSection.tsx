@@ -40,8 +40,7 @@ const SolutionSection = () => {
             Try a converted post
           </h2>
           <p className="mt-4 max-w-[42ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-            This sample was made by Formatiq. LinkedIn’s display of it hasn’t
-            been verified yet.
+            This sample was made by Formatiq.
           </p>
 
           <button

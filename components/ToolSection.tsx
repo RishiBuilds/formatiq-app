@@ -418,8 +418,7 @@ export default function ToolSection() {
               ) : null}
               <span>
                 {count} / {LINKEDIN_POST_LIMIT} UTF-16 code units
-                {overLimit ? " — over the 3,000-character LinkedIn post limit." : ""}{" "}
-                Whether LinkedIn counts styled Unicode the same way is unverified.
+                {overLimit ? " — over the 3,000-character LinkedIn post limit." : ""}
               </span>
             </p>
 
