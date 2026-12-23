@@ -1,78 +1,87 @@
-# Formatiq
+<h1 align="center">
+  <img src="app/favicon.ico" width="40" height="40" alt="" align="center" />
+  Formatiq
+</h1>
 
-Convert bold, italics, underline, strikethrough, and lists from ChatGPT, Claude, Gemini, or Notion into Unicode text in your browser.
+<p align="center">
+  <strong>Format your LinkedIn post right in your browser.</strong><br />
+  Paste from ChatGPT, Claude, Gemini or Notion and copy Unicode-formatted text.
+</p>
 
-## Problem
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#how-it-works">How it works</a> ·
+</p>
 
-Pasting formatted drafts from AI tools or note apps into plain-text fields strips bold, italic, underline, strikethrough, and list structure. Formatiq converts pasted HTML or Markdown into copyable Unicode text and plain-text list markers directly in the browser.
+---
+
+## Why Formatiq?
+
+Pasting a formatted draft as plain text can strip bold, italics, underline, strikethrough and list structure. Formatiq converts pasted HTML or Markdown into text you can copy, with styles written as Unicode characters.
 
 ## Features
 
-- **Live mini converter** in the hero to test Markdown input without affecting your saved draft.
-- **Full editor workbench** accepting pasted HTML (sanitised before parsing) or Markdown plain text.
-- **Unicode formatting** for bold, italic, bold italic, underline, and strikethrough via toolbar buttons or keyboard shortcuts.
-- **Lists** converted to bullet (`•`) and numbered (`1.`) plain-text markers, including nested indentation.
-- **Protected tokens**: URLs, email addresses, `@mentions`, `#hashtags`, emoji, and non-Latin scripts are left unstyled.
-- **Plain-text fallbacks** for headings, code blocks, and tables (`|`-separated rows).
-- **Styled and plain-text copy** buttons with clipboard failure fallback guidance.
-- **Undo / redo history** and **local draft persistence** in `localStorage` with a **Clear** action.
-- **Character counter** displaying UTF-16 code units against a 3,000-character limit.
-- **Light and dark themes** via `next-themes` and accessible `radix-ui` controls.
-- **Reduced-motion support**, including a Pause/Play control on the supported-sources marquee.
+- **Rich paste:** accepts HTML (sanitised before parsing) or Markdown.
+- **Formatting:** bold, italic, underline, strikethrough, bulleted, numbered and nested lists.
+- **Editor:** toolbar, keyboard shortcuts, undo and redo.
+- **Live mini converter:** try Markdown without touching your saved draft.
+- **Protected text:** URLs, emails, mentions, hashtags, emoji and non-Latin scripts are not restyled.
+- **Two copy modes:** styled or plain text.
+- **Local drafts:** saved in your browser, with a Clear button.
+- **Character counter:** UTF-16 count against a 3,000 limit.
+- **Comfort:** light and dark themes, and reduced-motion support.
 
-## Keyboard Shortcuts
+## Keyboard shortcuts
 
-Verified against `components/ToolSection.tsx`:
+| Action        | Windows / Linux                    | macOS                            |
+| ------------- | ---------------------------------- | -------------------------------- |
+| Bold          | `Ctrl` + `B`                       | `Cmd` + `B`                      |
+| Italic        | `Ctrl` + `I`                       | `Cmd` + `I`                      |
+| Underline     | `Ctrl` + `U`                       | `Cmd` + `U`                      |
+| Strikethrough | `Ctrl` + `Shift` + `X`             | `Cmd` + `Shift` + `X`            |
+| Undo          | `Ctrl` + `Z`                       | `Cmd` + `Z`                      |
+| Redo          | `Ctrl` + `Y` or `Ctrl`+`Shift`+`Z` | `Cmd` + `Y` or `Cmd`+`Shift`+`Z` |
 
-| Action        | Windows / Linux                        | macOS                                |
-| ------------- | -------------------------------------- | ------------------------------------ |
-| Bold          | `Ctrl` + `B`                           | `Cmd` + `B`                          |
-| Italic        | `Ctrl` + `I`                           | `Cmd` + `I`                          |
-| Underline     | `Ctrl` + `U`                           | `Cmd` + `U`                          |
-| Strikethrough | `Ctrl` + `Shift` + `X`                 | `Cmd` + `Shift` + `X`                |
-| Undo          | `Ctrl` + `Z`                           | `Cmd` + `Z`                          |
-| Redo          | `Ctrl` + `Y` or `Ctrl` + `Shift` + `Z` | `Cmd` + `Y` or `Cmd` + `Shift` + `Z` |
-
-## Tech Stack
-
-Versions from `package.json`:
-
-- **Framework:** `next` `16.5.3`, `react` `19.3.1`, `react-dom` `19.3.1`
-- **Styling & UI:** `tailwindcss` `4.3.3`, `tw-animate-css` `1.5.0`, `radix-ui` `1.9.1`, `lucide-react` `1.95.0`, `class-variance-authority` `0.7.1`, `clsx` `2.1.1`, `tailwind-merge` `3.7.3`
-- **Theming & Toasts:** `next-themes` `0.4.6`, `sonner` `2.0.8`
-- **Tooling:** `typescript` `^5`, `eslint` `^10`, `eslint-config-next` `16.5.3`, `vitest` `5.1.2`
-
-## Setup & Scripts
+## Getting started
 
 Requires Node.js and npm.
 
 ```bash
+git clone https://github.com/RishiBuilds/formatiq-app.git
+cd formatiq-app
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000).
 
-| Script          | Command      | Description                                                  |
-| --------------- | ------------ | ------------------------------------------------------------ |
-| `npm run dev`   | `next dev`   | Start the development server                                 |
-| `npm run lint`  | `eslint`     | Run ESLint                                                   |
-| `npm run build` | `next build` | Type-check and create the production build                   |
-| `npm run start` | `next start` | Serve the production build                                   |
-| `npm test`      | `vitest run` | Configured in `package.json` (no test files currently exist) |
+| Script          | Description                  |
+| --------------- | ---------------------------- |
+| `npm run dev`   | Start the development server |
+| `npm test`      | Run the Vitest suite         |
+| `npm run lint`  | Run ESLint                   |
+| `npm run build` | Create the production build  |
+| `npm run start` | Serve the production build   |
+
+## How it works
+
+1. **Paste:** HTML is sanitised and parsed. Markdown is parsed from plain text.
+2. **Convert:** letters are swapped for Unicode lookalikes, underline and strikethrough use combining marks, and lists become `•` or `1.` markers.
+3. **Copy:** take the styled or plain version.
+
+Headings, code blocks and tables fall back to plain text.
+
+## Tech stack
+
+Next.js 16.5.3 · React 19.3.1 · TypeScript 5 · Tailwind CSS 4.3.3 · Radix UI · Lucide · next-themes · Sonner · Vitest
 
 ## Privacy
 
-- All conversion runs locally in your browser; pasted content is not sent to a server.
-- Drafts are saved in `localStorage` on the current browser and device only.
-- Use **Clear** in the workbench to delete the saved draft and empty the editor.
-
-## Accessibility Note
-
-Styled Unicode characters can be misread by screen readers and missed by search. Use them sparingly for visual emphasis, or use the plain-text copy button when accessibility matters most.
+Conversion runs in your browser and your post text is not sent to a server. Drafts are stored in `localStorage` on your device. **Clear** deletes the draft.
 
 ## License
 
-Licensed under the MIT License. See [LICENSE](LICENSE).
+[MIT](LICENSE)
 
-Built by ✦ RISHI
+<p align="center">Built by ✦ RISHI</p>
