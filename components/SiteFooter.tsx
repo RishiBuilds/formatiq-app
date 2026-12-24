@@ -1,3 +1,5 @@
+"use client";
+
 const GITHUB_URL = "https://github.com/RishiBuilds/formatiq-app";
 const GITHUB_ISSUES_URL = "https://github.com/RishiBuilds/formatiq-app/issues";
 const X_URL = "https://x.com/rishitwts_";
@@ -19,6 +21,16 @@ const linkClass =
   "inline-flex min-h-9 items-center gap-1 rounded-[4px] border-2 border-transparent px-1 text-sm font-bold text-foreground underline decoration-2 underline-offset-4 transition-colors hover:border-border hover:bg-yellow hover:text-accent-ink hover:no-underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export function SiteFooter() {
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
   return (
     <footer className="border-t-[3px] border-border bg-card text-foreground">
       <div className="section-container py-10 lg:py-12">
@@ -74,9 +86,9 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-border pt-5">
           <p className="text-sm font-bold text-foreground">Built by ✦ RISHI</p>
-          <a href="#" className={linkClass}>
+          <button type="button" onClick={scrollToTop} className={linkClass}>
             Back to top
-          </a>
+          </button>
         </div>
       </div>
     </footer>
