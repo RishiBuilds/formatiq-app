@@ -1,3 +1,4 @@
+<a id="top"></a>
 <p align="center">
   <a href="https://github.com/RishiBuilds/formatiq-app">
     <img src="docs/banner.png" alt="Formatiq - browser based Unicode text formatter" width="100%" />
@@ -144,4 +145,4 @@ Found a bug or formatting quirk? Open an issue with the pasted input, actual out
   <a href="https://x.com/rishitwts_">X (@rishitwts_)</a>
 </p>
 
-<p align="center"><a href="#formatiq">Back to top ↑</a></p>
+<p align="center"><a href="#top">Back to top ↑</a></p>
