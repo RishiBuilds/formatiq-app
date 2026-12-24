@@ -1,49 +1,86 @@
+<p align="center">
+  <a href="https://github.com/RishiBuilds/formatiq-app">
+    <img src="docs/banner.png" alt="Formatiq - browser based Unicode text formatter" width="100%" />
+  </a>
+</p>
+
 <h1 align="center">
   <img src="app/favicon.ico" width="36" height="36" alt="" align="absmiddle" />
   Formatiq
 </h1>
 
 <p align="center">
-  <strong>Format your LinkedIn post right in your browser.</strong><br />
-  Paste from ChatGPT, Claude, Gemini or Notion and copy Unicode-formatted text.
+  <strong>Format text into copyable Unicode right in your browser.</strong><br />
+  Paste from ChatGPT, Claude, Gemini or Notion. No account required.
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#getting-started">Getting started</a> ·
-  <a href="#how-it-works">How it works</a> ·
+  <img src="https://img.shields.io/badge/Next.js-16.5.3-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.5.3" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffd60a?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://x.com/rishitwts_"><img src="https://img.shields.io/badge/Follow-%40rishitwts__-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @rishitwts_ on X" /></a>
 </p>
 
----
+<p align="center">
+  <a href="#features"><kbd>&nbsp;Features&nbsp;</kbd></a>
+  <a href="#how-it-works"><kbd>&nbsp;How it works&nbsp;</kbd></a>
+  <a href="#keyboard-shortcuts"><kbd>&nbsp;Shortcuts&nbsp;</kbd></a>
+  <a href="#setup"><kbd>&nbsp;Setup&nbsp;</kbd></a>
+  <a href="#privacy"><kbd>&nbsp;Privacy&nbsp;</kbd></a>
+  <a href="#contributing"><kbd>&nbsp;Contributing&nbsp;</kbd></a>
+</p>
 
-## Why Formatiq?
-
-Pasting a formatted draft as plain text can strip bold, italics, underline, strikethrough and list structure. Formatiq converts pasted HTML or Markdown into text you can copy, with styles written as Unicode characters.
+<br />
 
 ## Features
 
-- **Rich paste:** accepts HTML (sanitised before parsing) or Markdown.
-- **Formatting:** bold, italic, underline, strikethrough, bulleted, numbered and nested lists.
-- **Editor:** toolbar, keyboard shortcuts, undo and redo.
-- **Live mini converter:** try Markdown without touching your saved draft.
-- **Protected text:** URLs, emails, mentions, hashtags, emoji and non-Latin scripts are not restyled.
-- **Two copy modes:** styled or plain text.
-- **Local drafts:** saved in your browser, with a Clear button.
-- **Character counter:** UTF-16 count against a 3,000 limit.
-- **Comfort:** light and dark themes, and reduced-motion support.
+| Feature | What it does |
+| --- | --- |
+| **Rich paste** | Paste HTML (sanitised before parsing) or plain-text Markdown |
+| **Unicode formatting** | Bold, italic, bold italic, underline, strikethrough, bullet, numbered and nested lists |
+| **Live mini converter** | Try Markdown in the hero without touching your saved draft |
+| **Post Check panel** | Live length bar, word/line/hashtag/link/mention counts, opening-line and Unicode checks beside the preview |
+| **Protected tokens** | Keeps URLs, emails, `@mentions`, `#hashtags`, emoji and non-Latin scripts unstyled |
+| **Two copy modes** | Copy styled Unicode text or unstyled plain text |
+| **Editor & history** | Toolbar controls, keyboard shortcuts, undo and redo |
+| **Local drafts** | Saves drafts in `localStorage` on your device with a **Clear** button |
+| **Themes & motion** | Light and dark themes, reduced-motion support, and a Pause/Play marquee control |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["Paste"] --> B["Sanitise / parse"]
+    B --> C["Convert"]
+    C --> D["Preview"]
+    D --> E["Copy"]
+    classDef step fill:#ffd60a,stroke:#000,stroke-width:3px,color:#000
+    class A,B,C,D,E step
+```
+
+<details>
+<summary>Conversion details</summary>
+
+- **Parse:** Pasted HTML is parsed via `DOMParser`; otherwise Markdown is parsed from plain text (`lib/convert/parse-html.ts`, `lib/convert/parse-markdown.ts`).
+- **Protect:** URLs, emails, `@mentions`, `#hashtags`, emoji and non-Latin graphemes are skipped (`lib/convert/protect.ts`).
+- **Convert:** Latin letters and digits are mapped to Unicode lookalikes for bold, italic and bold italic. Underline (`U+0332`) and strikethrough (`U+0336`) use combining marks (`lib/convert/unicode.ts`).
+- **Lists & fallbacks:** Lists render as `•` or `1.` markers with two-space nesting. Headings, code blocks and tables fall back to plain text (`lib/convert/render.ts`).
+
+</details>
 
 ## Keyboard shortcuts
 
-| Action        | Windows / Linux                    | macOS                            |
-| ------------- | ---------------------------------- | -------------------------------- |
-| Bold          | `Ctrl` + `B`                       | `Cmd` + `B`                      |
-| Italic        | `Ctrl` + `I`                       | `Cmd` + `I`                      |
-| Underline     | `Ctrl` + `U`                       | `Cmd` + `U`                      |
-| Strikethrough | `Ctrl` + `Shift` + `X`             | `Cmd` + `Shift` + `X`            |
-| Undo          | `Ctrl` + `Z`                       | `Cmd` + `Z`                      |
-| Redo          | `Ctrl` + `Y` or `Ctrl`+`Shift`+`Z` | `Cmd` + `Y` or `Cmd`+`Shift`+`Z` |
+| Action        | Windows / Linux                        | macOS                                |
+| ------------- | -------------------------------------- | ------------------------------------ |
+| Bold          | `Ctrl` + `B`                           | `Cmd` + `B`                          |
+| Italic        | `Ctrl` + `I`                           | `Cmd` + `I`                          |
+| Underline     | `Ctrl` + `U`                           | `Cmd` + `U`                          |
+| Strikethrough | `Ctrl` + `Shift` + `X`                 | `Cmd` + `Shift` + `X`                |
+| Undo          | `Ctrl` + `Z`                           | `Cmd` + `Z`                          |
+| Redo          | `Ctrl` + `Y` or `Ctrl` + `Shift` + `Z` | `Cmd` + `Y` or `Cmd` + `Shift` + `Z` |
 
-## Getting started
+## Setup
 
 Requires Node.js and npm.
 
@@ -54,34 +91,57 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open `http://localhost:3000`.
 
-| Script          | Description                  |
-| --------------- | ---------------------------- |
-| `npm run dev`   | Start the development server |
-| `npm test`      | Run the Vitest suite         |
-| `npm run lint`  | Run ESLint                   |
-| `npm run build` | Create the production build  |
-| `npm run start` | Serve the production build   |
+<details>
+<summary>Scripts & tech stack</summary>
 
-## How it works
+### Scripts
 
-1. **Paste:** HTML is sanitised and parsed. Markdown is parsed from plain text.
-2. **Convert:** letters are swapped for Unicode lookalikes, underline and strikethrough use combining marks, and lists become `•` or `1.` markers.
-3. **Copy:** take the styled or plain version.
+| Script          | Command      | Description                                |
+| --------------- | ------------ | ------------------------------------------ |
+| `npm run dev`   | `next dev`   | Start the development server               |
+| `npm run lint`  | `eslint`     | Run ESLint                                 |
+| `npm run build` | `next build` | Type-check and create the production build |
+| `npm run start` | `next start` | Serve the production build                 |
 
-Headings, code blocks and tables fall back to plain text.
+### Tech stack
 
-## Tech stack
+- **Framework:** `next` `16.5.3`, `react` `19.3.1`, `react-dom` `19.3.1`
+- **Styling & UI:** `tailwindcss` `4.3.3`, `tw-animate-css` `1.5.0`, `radix-ui` `1.9.1`, `lucide-react` `1.95.0`, `class-variance-authority` `0.7.1`, `clsx` `2.1.1`, `tailwind-merge` `3.7.3`
+- **Theming & toasts:** `next-themes` `0.4.6`, `sonner` `2.0.8`
+- **Tooling:** `typescript` `^5`, `eslint` `^10`, `eslint-config-next` `16.5.3`
 
-Next.js 16.5.3 · React 19.3.1 · TypeScript 5 · Tailwind CSS 4.3.3 · Radix UI · Lucide · next-themes · Sonner · Vitest
+</details>
 
 ## Privacy
 
-Conversion runs in your browser and your post text is not sent to a server. Drafts are stored in `localStorage` on your device. **Clear** deletes the draft.
+> [!NOTE]
+> Conversion runs locally in your browser. Pasted content is not sent to a server.
 
-## License
+Drafts are stored in `localStorage` on your current browser and device. Use **Clear** in the workbench to delete the saved draft and empty the editor.
 
-[MIT](LICENSE)
+<details>
+<summary>Limitations</summary>
 
-<p align="center">Built by ✦ RISHI</p>
+- Styled Unicode can be misread by screen readers and missed by search. Use it sparingly or copy the plain-text version.
+- The character counter measures JavaScript UTF-16 code units (`string.length`).
+- Clipboard access can be blocked by browser permissions; if copy fails, select the preview text and copy manually.
+- Drafts stay on the current browser and device only.
+- Google Docs paste is not specifically supported.
+
+</details>
+
+## Contributing
+
+Found a bug or formatting quirk? Open an issue with the pasted input, actual output and expected result on [GitHub Issues](https://github.com/RishiBuilds/formatiq-app/issues).
+
+---
+
+<p align="center">
+  <b>Built by ✦ RISHI</b><br />
+  <a href="https://github.com/RishiBuilds">GitHub</a> ·
+  <a href="https://x.com/rishitwts_">X (@rishitwts_)</a>
+</p>
+
+<p align="center"><a href="#formatiq">Back to top ↑</a></p>
