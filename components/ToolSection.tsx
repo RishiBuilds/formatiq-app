@@ -47,6 +47,8 @@ import {
   type HistoryState,
 } from "@/lib/editor/history";
 import { plainTextToHtml, sanitizeHtml } from "@/lib/editor/sanitize";
+import { analyzePost } from "@/lib/editor/post-check";
+import { PostCheckPanel } from "@/components/PostCheckPanel";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
@@ -113,6 +115,10 @@ export default function ToolSection() {
   const editorHtml = activeHistory.present;
   const styledOutput = useMemo(() => convertPaste({ html: editorHtml }), [editorHtml]);
   const plainOutput = useMemo(() => convertPlainPaste({ html: editorHtml }), [editorHtml]);
+  const postCheck = useMemo(
+    () => analyzePost(styledOutput, plainOutput),
+    [styledOutput, plainOutput],
+  );
 
   const count = countUtf16(styledOutput);
   const overLimit = count > LINKEDIN_POST_LIMIT;
@@ -352,8 +358,8 @@ export default function ToolSection() {
             </Button>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2">
-            <div className="flex min-w-0 flex-col border-b-[3px] border-border lg:border-b-0 lg:border-e-[3px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_17.5rem]">
+            <div className="flex min-w-0 flex-col border-b-[3px] border-border md:border-b-0 md:border-e-[3px]">
               <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-blue px-4 py-2 text-blue-ink">
                 <Label
                   htmlFor="editor"
@@ -404,6 +410,8 @@ export default function ToolSection() {
                 {styledOutput || "Paste or type a post to preview the converted text."}
               </pre>
             </div>
+
+            <PostCheckPanel check={postCheck} />
           </div>
 
           <div className="flex flex-col gap-3 border-t-[3px] border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
