@@ -1,5 +1,7 @@
 import type { TextStyle } from "@/lib/convert/types";
-import { selectionHasStyle, toggleStyleOnText } from "./unicode-style";
+import { selectionHasStyle, toggleStyleOnText, unstyleText } from "./unicode-style";
+
+const INLINE_STYLE_SELECTOR = "strong, b, em, i, u, s, strike, del";
 
 const STYLE_TAGS: Record<keyof TextStyle, string[]> = {
   bold: ["strong", "b"],
@@ -126,4 +128,87 @@ export function insertHtmlAtCursor(editor: HTMLElement, html: string) {
     selection.removeAllRanges();
     selection.addRange(range);
   }
+}
+
+export function clearFormatting(editor: HTMLElement): boolean {
+  const selection = window.getSelection();
+  const hasSelection =
+    selection &&
+    selection.rangeCount > 0 &&
+    !selection.isCollapsed &&
+    editor.contains(selection.getRangeAt(0).commonAncestorContainer);
+
+  const allStyleTags = Object.values(STYLE_TAGS).flat();
+
+  if (hasSelection && selection) {
+    const range = selection.getRangeAt(0);
+    const nodes = selectedTextNodes(range, editor);
+    if (nodes.length === 0) return false;
+
+    for (const node of nodes) {
+      let wrapper = closestTag(node, allStyleTags, editor);
+      while (wrapper) {
+        liftOut(node, wrapper);
+        wrapper = closestTag(node, allStyleTags, editor);
+      }
+      node.data = unstyleText(node.data);
+    }
+
+    const next = document.createRange();
+    next.setStartBefore(nodes[0]);
+    next.setEndAfter(nodes[nodes.length - 1]);
+    selection.removeAllRanges();
+    selection.addRange(next);
+    editor.normalize();
+    return true;
+  }
+
+  let changed = false;
+  const styledEls = Array.from(editor.querySelectorAll(INLINE_STYLE_SELECTOR));
+  for (const el of styledEls) {
+    if (!el.parentNode) continue;
+    el.replaceWith(...Array.from(el.childNodes));
+    changed = true;
+  }
+
+  const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const textNode = walker.currentNode as Text;
+    const cleaned = unstyleText(textNode.data);
+    if (cleaned !== textNode.data) {
+      textNode.data = cleaned;
+      changed = true;
+    }
+  }
+
+  editor.normalize();
+  return changed;
+}
+
+export function insertChecklistItem(editor: HTMLElement): void {
+  editor.focus();
+  const selection = window.getSelection();
+  const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
+
+  if (selection && range && !selection.isCollapsed && editor.contains(range.commonAncestorContainer)) {
+    const text = selection.toString();
+    const lines = text.split(/\r?\n/);
+    const allChecked = lines.every((l) => !l.trim() || l.trimStart().startsWith("☐ "));
+    const updated = lines
+      .map((line) => {
+        if (!line.trim()) return line;
+        return allChecked ? line.replace(/^(\s*)☐\s/, "$1") : `☐ ${line}`;
+      })
+      .join("\n");
+
+    const html = updated
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\n/g, "<br>");
+    insertHtmlAtCursor(editor, html);
+    return;
+  }
+
+  insertHtmlAtCursor(editor, "☐ ");
 }
