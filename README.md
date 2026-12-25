@@ -20,7 +20,6 @@
   <img src="https://img.shields.io/badge/Next.js-16.5.3-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.5.3" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.3.3" />
-  <img src="https://img.shields.io/badge/Three.js-0.188.0-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js 0.188.0" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-ffd60a?style=for-the-badge" alt="MIT License" /></a>
   <a href="https://x.com/rishitwts_"><img src="https://img.shields.io/badge/Follow-%40rishitwts__-000000?style=for-the-badge&logo=x&logoColor=white" alt="Follow @rishitwts_ on X" /></a>
 </p>
@@ -103,8 +102,8 @@
       <sub>Saved on your device, with a Clear button</sub>
     </td>
     <td width="33%" valign="top">
-      <b>3D &amp; motion</b><br />
-      <sub>3D hero on wide screens, scroll steps, light and dark themes</sub>
+      <b>Themes &amp; motion</b><br />
+      <sub>Scroll steps, reduced-motion support, light and dark themes</sub>
     </td>
   </tr>
 </table>
@@ -171,7 +170,6 @@ Open `http://localhost:3000`.
 
 - **Framework:** `next` `16.5.3`, `react` `19.3.1`, `react-dom` `19.3.1`
 - **Styling & UI:** `tailwindcss` `4.3.3`, `tw-animate-css` `1.5.0`, `radix-ui` `1.9.1`, `lucide-react` `1.95.0`, `class-variance-authority` `0.7.1`, `clsx` `2.1.1`, `tailwind-merge` `3.7.3`
-- **3D:** `three` `0.188.0`, `@react-three/fiber` `9.8.2`
 - **Theming & toasts:** `next-themes` `0.4.6`, `sonner` `2.0.8`
 - **Tooling:** `typescript` `^5`, `eslint` `^10`, `eslint-config-next` `16.5.3`
 
