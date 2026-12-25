@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { convertPaste } from "@/lib/convert";
-import { Hero3DBackdrop } from "./Hero3DBackdrop";
 import PasteCTABtn, { scrollToTool } from "./PasteCTABtn";
 
 const DEFAULT_MINI_INPUT = `**Ship small, learn fast.**
@@ -21,16 +20,15 @@ const HeroSection = () => {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-x-clip border-b-[3px] border-border bg-background py-5 lg:py-7"
+      className="flex min-h-[calc(100svh-4rem)] flex-col justify-start border-b-[3px] border-border bg-background pb-8 pt-6 lg:pb-10 lg:pt-8"
     >
-      <Hero3DBackdrop />
-      <div className="section-container relative z-10">
+      <div className="section-container">
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
           <h1
             id="hero-heading"
             className="text-balance font-display text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground"
           >
-            Format your post for LinkedIn.
+            Format your post for LinkedIn
           </h1>
 
           <p className="mx-auto mt-3 max-w-[54ch] text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -50,25 +48,18 @@ const HeroSection = () => {
           </div>
         </div>
 
-        <div className="brutal-card mt-5 overflow-hidden bg-card lg:mt-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-border bg-yellow px-4 py-2 text-accent-ink">
-            <div className="flex items-center gap-2">
-              <span aria-hidden="true" className="flex gap-1.5">
-                <span className="size-3 rounded-[2px] border-2 border-black bg-[#ff5ca8]" />
-                <span className="size-3 rounded-[2px] border-2 border-black bg-[#35d07f]" />
-                <span className="size-3 rounded-[2px] border-2 border-black bg-[#2f5bff]" />
-              </span>
-              <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                Live mini converter
-              </span>
-            </div>
+        <div className="brutal-card mt-6 overflow-hidden bg-card">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
+            <span className="font-mono text-xs font-bold">
+              Live mini converter
+            </span>
             <button
               type="button"
               onClick={scrollToTool}
-              className="inline-flex items-center gap-1 rounded-[4px] border-2 border-black bg-[#fffdf5] px-2.5 py-1 text-xs font-bold text-black transition-colors hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="inline-flex items-center gap-1 rounded-[4px] border-2 border-border bg-card px-2.5 py-1 text-xs font-bold text-foreground transition-colors hover:bg-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               Open full editor
-              <ArrowDown aria-hidden="true" className="size-3.5" strokeWidth={3} />
+              <ArrowDown aria-hidden="true" className="size-3.5" strokeWidth={2} />
             </button>
           </div>
 
@@ -76,7 +67,7 @@ const HeroSection = () => {
             <div className="flex min-w-0 flex-col bg-card p-3 sm:p-4">
               <label
                 htmlFor="hero-mini-input"
-                className="mb-1.5 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground"
+                className="mb-1.5 font-mono text-xs font-bold text-muted-foreground"
               >
                 Markdown input
               </label>
@@ -87,14 +78,14 @@ const HeroSection = () => {
                 rows={5}
                 spellCheck={false}
                 placeholder="Type **bold**, *italic*, or - list items..."
-                className="min-h-[8rem] w-full flex-1 resize-y rounded-[4px] border-[3px] border-border bg-background p-2.5 font-mono text-[13px] leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="min-h-32 w-full flex-1 resize-y rounded-[4px] border-[3px] border-border bg-background p-3 font-mono text-sm leading-relaxed text-foreground placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
               />
             </div>
 
             <div className="flex min-w-0 flex-col bg-secondary p-3 sm:p-4">
               <span
                 id="hero-mini-output-label"
-                className="mb-1.5 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground"
+                className="mb-1.5 font-mono text-xs font-bold text-muted-foreground"
               >
                 Converted output
               </span>
@@ -102,14 +93,14 @@ const HeroSection = () => {
                 tabIndex={0}
                 aria-labelledby="hero-mini-output-label"
                 aria-live="polite"
-                className="min-h-[8rem] w-full flex-1 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border-[3px] border-border bg-card p-2.5 font-unicode text-[13px] leading-relaxed text-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="min-h-32 w-full flex-1 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border-[3px] border-border bg-card p-3 font-unicode text-sm leading-relaxed text-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {miniOutput || "Converted text appears here as you type."}
               </pre>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t-[3px] border-border bg-background px-4 py-1.5 text-xs font-semibold text-muted-foreground">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t-[3px] border-border bg-background px-4 py-2 text-xs font-semibold text-muted-foreground">
             <span>Runs the real browser converter. Does not affect your saved draft below.</span>
           </div>
         </div>
