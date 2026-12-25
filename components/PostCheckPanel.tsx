@@ -41,7 +41,7 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
   return (
     <aside
       aria-labelledby="post-check-label"
-      className="flex min-w-0 flex-col border-t-[3px] border-border bg-background md:col-span-2 lg:col-span-1 lg:border-s-[3px] lg:border-t-0"
+      className="flex min-w-0 flex-col border-t-[3px] border-border bg-background"
     >
       <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
         <span
@@ -57,7 +57,7 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 bg-card p-4">
+      <div className="grid grid-cols-1 gap-4 bg-card p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.2fr)] lg:items-center lg:gap-6">
         <div className="space-y-2">
           <div className="flex items-baseline justify-between gap-2">
             <span className="font-mono text-xs font-semibold text-muted-foreground">
@@ -87,7 +87,7 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
           </p>
         </div>
 
-        <dl className="grid grid-cols-2 gap-2">
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           <div className="rounded-[4px] border-2 border-border bg-secondary px-3 py-2">
             <dt className="font-mono text-xs text-muted-foreground">Words</dt>
             <dd className="font-display text-lg font-bold leading-tight tabular-nums text-foreground">
@@ -114,7 +114,7 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
           </div>
         </dl>
 
-        <ul className="space-y-2 border-t-2 border-border pt-3 text-xs leading-snug">
+        <ul className="space-y-1.5 border-t-2 border-border pt-3 text-xs leading-snug lg:border-s-2 lg:border-t-0 lg:ps-5 lg:pt-0">
           <li className="flex items-start gap-2 text-foreground">
             {check.firstLineStatus === "warn" ? (
               <AlertTriangle
