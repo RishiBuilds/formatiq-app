@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ClipboardPaste,
@@ -38,14 +41,57 @@ const STEPS: Step[] = [
 ];
 
 export default function TrustSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) {
+      return;
+    }
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const start = vh * 0.85;
+      const end = vh * 0.25;
+      const raw = (start - rect.top) / (start - end + rect.height * 0.35);
+      const clamped = Math.max(0, Math.min(1, raw));
+      setProgress(clamped);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    rafId = window.requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  const activeIndex = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
       className="border-b-[3px] border-border bg-background py-14 lg:py-20"
     >
       <div className="section-container">
-        <div className="mb-10 max-w-2xl space-y-3">
+        <div className="mb-8 max-w-2xl space-y-3">
           <span className="inline-block rounded-[4px] border-[3px] border-border bg-blue px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-blue-ink">
             How it works
           </span>
@@ -61,14 +107,47 @@ export default function TrustSection() {
           </p>
         </div>
 
+        <div aria-hidden="true" className="mb-5 hidden md:block">
+          <div className="relative h-3 w-full overflow-hidden rounded-[4px] border-[3px] border-border bg-secondary">
+            <div
+              className="h-full origin-left bg-yellow motion-reduce:transition-none"
+              style={{ transform: `scaleX(${progress})` }}
+            />
+          </div>
+          <div className="mt-2 grid grid-cols-3 font-mono text-[11px] font-bold uppercase tracking-wider">
+            {STEPS.map((step, i) => (
+              <span
+                key={step.title}
+                className={
+                  i <= activeIndex ? "text-foreground" : "text-muted-foreground"
+                }
+              >
+                0{i + 1} {step.title}
+              </span>
+            ))}
+          </div>
+        </div>
+
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, description, badgeClass }, index) => {
             const number = String(index + 1).padStart(2, "0");
+            const threshold = index * 0.28;
+            const localProgress = Math.max(
+              0,
+              Math.min(1, (progress - threshold) / 0.28),
+            );
+            const isActive = index === activeIndex;
 
             return (
               <li
                 key={title}
-                className="brutal-card flex flex-col justify-between bg-card p-5 sm:p-6"
+                style={{
+                  transform: `translateY(${((1 - localProgress) * 14).toFixed(1)}px)`,
+                  opacity: Number((0.68 + localProgress * 0.32).toFixed(2)),
+                }}
+                className={`brutal-card flex flex-col justify-between bg-card p-5 transition-[border-color,box-shadow] duration-200 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:p-6 ${
+                  isActive ? "ring-2 ring-yellow ring-offset-2 ring-offset-background" : ""
+                }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
