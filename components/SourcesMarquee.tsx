@@ -40,7 +40,7 @@ export default function SourcesMarquee() {
           id="sources-heading"
           className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground"
         >
-          Paste plain text or Markdown from (not affiliated with)
+          Paste rich text or Markdown from (not affiliated with)
         </p>
         <button
           type="button"
