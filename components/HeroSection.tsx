@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import { convertPaste } from "@/lib/convert";
+import { Hero3DBackdrop } from "./Hero3DBackdrop";
 import PasteCTABtn, { scrollToTool } from "./PasteCTABtn";
 
 const DEFAULT_MINI_INPUT = `**Ship small, learn fast.**
@@ -20,9 +21,10 @@ const HeroSection = () => {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="flex min-h-[calc(100svh-4rem)] flex-col justify-center border-b-[3px] border-border bg-background py-5 lg:py-7"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-x-clip border-b-[3px] border-border bg-background py-5 lg:py-7"
     >
-      <div className="section-container">
+      <Hero3DBackdrop />
+      <div className="section-container relative z-10">
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
           <h1
             id="hero-heading"
