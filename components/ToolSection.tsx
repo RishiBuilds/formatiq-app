@@ -258,8 +258,8 @@ export default function ToolSection() {
       <div className="section-container flex flex-col gap-5">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div className="space-y-1.5">
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              The Workbench
+            <p className="font-mono text-xs font-bold text-muted-foreground">
+              The workbench
             </p>
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight text-foreground">
               Format &amp; convert
@@ -360,14 +360,14 @@ export default function ToolSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_17.5rem]">
             <div className="flex min-w-0 flex-col border-b-[3px] border-border md:border-b-0 md:border-e-[3px]">
-              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-blue px-4 py-2 text-blue-ink">
+              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
                 <Label
                   htmlFor="editor"
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-blue-ink"
+                  className="font-mono text-xs font-bold text-foreground"
                 >
                   Editor
                 </Label>
-                <span className="font-mono text-xs font-bold text-blue-ink">
+                <span className="font-mono text-xs font-normal text-muted-foreground">
                   Paste rich text
                 </span>
               </div>
@@ -388,14 +388,14 @@ export default function ToolSection() {
             </div>
 
             <div className="flex min-w-0 flex-col">
-              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-green px-4 py-2 text-accent-ink">
+              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
                 <span
                   id="preview-label"
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-accent-ink"
+                  className="font-mono text-xs font-bold text-foreground"
                 >
                   LinkedIn preview
                 </span>
-                <span className="font-mono text-xs font-bold text-accent-ink">
+                <span className="font-mono text-xs font-normal text-muted-foreground">
                   Unicode output
                 </span>
               </div>
