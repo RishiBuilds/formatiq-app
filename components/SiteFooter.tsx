@@ -84,7 +84,16 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-border pt-5">
+        <div className="mt-8 border-t-[3px] border-border pt-6">
+          <p
+            aria-hidden="true"
+            className="chrome-wordmark select-none text-center font-display text-[clamp(3.25rem,17vw,12rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+          >
+            Formatiq
+          </p>
+        </div>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t-[3px] border-border pt-5">
           <p className="text-sm font-bold text-foreground">Built by ✦ RISHI</p>
           <button type="button" onClick={scrollToTop} className={linkClass}>
             Back to top
