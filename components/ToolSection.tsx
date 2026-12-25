@@ -17,8 +17,10 @@ import {
   Copy,
   Italic,
   List,
+  ListChecks,
   ListOrdered,
   Redo2,
+  RemoveFormatting,
   Strikethrough,
   Trash2,
   Underline,
@@ -35,6 +37,8 @@ import {
   writeDraft,
 } from "@/lib/editor/draft";
 import {
+  clearFormatting,
+  insertChecklistItem,
   insertHtmlAtCursor,
   toggleInlineStyle,
   toggleList,
@@ -48,7 +52,9 @@ import {
 } from "@/lib/editor/history";
 import { plainTextToHtml, sanitizeHtml } from "@/lib/editor/sanitize";
 import { analyzePost } from "@/lib/editor/post-check";
+import { EmojiPicker } from "@/components/EmojiPicker";
 import { PostCheckPanel } from "@/components/PostCheckPanel";
+import { PostPreviewPane } from "@/components/PostPreviewPane";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
@@ -189,6 +195,29 @@ export default function ToolSection() {
     syncFromEditor();
   }
 
+  function handleChecklist() {
+    if (!editorRef.current) return;
+    insertChecklistItem(editorRef.current);
+    syncFromEditor();
+  }
+
+  function handleEmoji(emoji: string) {
+    if (!editorRef.current) return;
+    insertHtmlAtCursor(editorRef.current, emoji);
+    syncFromEditor();
+  }
+
+  function handleClearFormatting() {
+    if (!editorRef.current) return;
+    const changed = clearFormatting(editorRef.current);
+    if (changed) {
+      syncFromEditor();
+      setStatus({ text: "Formatting cleared.", tone: "success" });
+    } else {
+      setStatus({ text: "No formatting to clear.", tone: "success" });
+    }
+  }
+
   async function copyText(value: string, label: string, kind: "styled" | "plain") {
     try {
       if (!navigator.clipboard?.writeText) {
@@ -280,97 +309,118 @@ export default function ToolSection() {
         </div>
 
         <div className="brutal-card overflow-hidden bg-background">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-border bg-card p-3 sm:p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Text styles">
-                {STYLE_ACTIONS.map(({ key, label, shortcut, Icon }) => (
-                  <Button
-                    key={key}
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    aria-label={label}
-                    title={`${label} (${shortcut})`}
-                    onMouseDown={keepSelection}
-                    onClick={() => handleToggle(key)}
-                  >
-                    <Icon strokeWidth={2.5} aria-hidden="true" />
-                  </Button>
-                ))}
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col border-b-[3px] border-border lg:border-b-0 lg:border-e-[3px]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-border bg-secondary p-2.5 sm:px-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex items-center gap-1" role="group" aria-label="Text styles">
+                    {STYLE_ACTIONS.map(({ key, label, shortcut, Icon }) => (
+                      <Button
+                        key={key}
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        aria-label={label}
+                        title={`${label} (${shortcut})`}
+                        onMouseDown={keepSelection}
+                        onClick={() => handleToggle(key)}
+                      >
+                        <Icon strokeWidth={2} aria-hidden="true" />
+                      </Button>
+                    ))}
+                  </div>
 
-              <span className="hidden h-7 w-[3px] bg-border sm:inline-block" aria-hidden="true" />
+                  <span className="hidden h-6 w-[2px] bg-border sm:inline-block" aria-hidden="true" />
 
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Lists">
-                {LIST_ACTIONS.map(({ ordered, label, Icon }) => (
-                  <Button
-                    key={label}
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    aria-label={label}
-                    title={label}
-                    onMouseDown={keepSelection}
-                    onClick={() => handleList(ordered)}
-                  >
-                    <Icon strokeWidth={2.5} aria-hidden="true" />
-                  </Button>
-                ))}
-              </div>
+                  <div className="flex items-center gap-1" role="group" aria-label="Insert">
+                    <EmojiPicker onSelect={handleEmoji} />
+                  </div>
 
-              <span className="hidden h-7 w-[3px] bg-border sm:inline-block" aria-hidden="true" />
+                  <span className="hidden h-6 w-[2px] bg-border sm:inline-block" aria-hidden="true" />
 
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="History">
+                  <div className="flex items-center gap-1" role="group" aria-label="History and formatting">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Undo"
+                      title="Undo (Ctrl/Cmd+Z)"
+                      disabled={!canUndo}
+                      onClick={() => applyHistory(undoHistory(activeHistory))}
+                    >
+                      <Undo2 strokeWidth={2} aria-hidden="true" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Redo"
+                      title="Redo (Ctrl/Cmd+Y)"
+                      disabled={!canRedo}
+                      onClick={() => applyHistory(redoHistory(activeHistory))}
+                    >
+                      <Redo2 strokeWidth={2} aria-hidden="true" />
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Clear formatting"
+                      title="Clear formatting"
+                      disabled={!hasContent}
+                      onMouseDown={keepSelection}
+                      onClick={handleClearFormatting}
+                    >
+                      <RemoveFormatting strokeWidth={2} aria-hidden="true" />
+                    </Button>
+                  </div>
+
+                  <span className="hidden h-6 w-[2px] bg-border sm:inline-block" aria-hidden="true" />
+
+                  <div className="flex items-center gap-1" role="group" aria-label="Lists">
+                    {LIST_ACTIONS.map(({ ordered, label, Icon }) => (
+                      <Button
+                        key={label}
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        aria-label={label}
+                        title={label}
+                        onMouseDown={keepSelection}
+                        onClick={() => handleList(ordered)}
+                      >
+                        <Icon strokeWidth={2} aria-hidden="true" />
+                      </Button>
+                    ))}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label="Checklist"
+                      title="Checklist"
+                      onMouseDown={keepSelection}
+                      onClick={handleChecklist}
+                    >
+                      <ListChecks strokeWidth={2} aria-hidden="true" />
+                    </Button>
+                  </div>
+                </div>
+
                 <Button
                   type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Undo"
-                  title="Undo (Ctrl/Cmd+Z)"
-                  disabled={!canUndo}
-                  onClick={() => applyHistory(undoHistory(activeHistory))}
+                  variant="destructive"
+                  size="sm"
+                  disabled={!hasContent && !editorHtml}
+                  onClick={handleClear}
                 >
-                  <Undo2 strokeWidth={2.5} aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label="Redo"
-                  title="Redo (Ctrl/Cmd+Y)"
-                  disabled={!canRedo}
-                  onClick={() => applyHistory(redoHistory(activeHistory))}
-                >
-                  <Redo2 strokeWidth={2.5} aria-hidden="true" />
+                  <Trash2 strokeWidth={2} aria-hidden="true" />
+                  Clear
                 </Button>
               </div>
-            </div>
 
-            <Button
-              type="button"
-              variant="destructive"
-              size="default"
-              disabled={!hasContent && !editorHtml}
-              onClick={handleClear}
-            >
-              <Trash2 strokeWidth={2.5} aria-hidden="true" />
-              Clear
-            </Button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_17.5rem]">
-            <div className="flex min-w-0 flex-col border-b-[3px] border-border md:border-b-0 md:border-e-[3px]">
-              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
-                <Label
-                  htmlFor="editor"
-                  className="font-mono text-xs font-bold text-foreground"
-                >
-                  Editor
-                </Label>
-                <span className="font-mono text-xs font-normal text-muted-foreground">
-                  Paste rich text
-                </span>
-              </div>
+              <Label htmlFor="editor" className="sr-only">
+                Post editor
+              </Label>
               <div
                 id="editor"
                 ref={editorRef}
@@ -385,82 +435,60 @@ export default function ToolSection() {
                 onKeyDown={handleKeyDown}
                 className="min-h-64 flex-1 bg-card p-4 font-sans text-base leading-relaxed text-foreground outline-none focus-visible:outline-[3px] focus-visible:outline-offset-[-3px] focus-visible:outline-ring sm:min-h-80 sm:p-5"
               />
-            </div>
 
-            <div className="flex min-w-0 flex-col">
-              <div className="flex items-center justify-between gap-2 border-b-[3px] border-border bg-secondary px-4 py-2 text-foreground">
-                <span
-                  id="preview-label"
-                  className="font-mono text-xs font-bold text-foreground"
+              <div className="flex flex-col gap-2.5 border-t-[3px] border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+                <p
+                  className={`inline-flex items-start gap-2 rounded-[4px] border-2 border-border px-2.5 py-1.5 font-mono text-xs font-bold tabular-nums leading-snug ${
+                    overLimit ? "bg-pink text-accent-ink" : "bg-secondary text-foreground"
+                  }`}
+                  role="status"
                 >
-                  LinkedIn preview
-                </span>
-                <span className="font-mono text-xs font-normal text-muted-foreground">
-                  Unicode output
-                </span>
+                  {overLimit ? (
+                    <AlertTriangle className="mt-0.5 size-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  ) : null}
+                  <span>
+                    {count} / {LINKEDIN_POST_LIMIT}
+                    {overLimit ? " — over limit" : ""}
+                  </span>
+                </p>
+
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    variant={copiedKind === "styled" ? "success" : "default"}
+                    size="default"
+                    disabled={!styledOutput}
+                    onClick={() => copyText(styledOutput, "Styled text", "styled")}
+                  >
+                    {copiedKind === "styled" ? (
+                      <Check strokeWidth={2.5} aria-hidden="true" />
+                    ) : (
+                      <Copy strokeWidth={2} aria-hidden="true" />
+                    )}
+                    {copiedKind === "styled" ? "Copied styled" : "Copy styled"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={copiedKind === "plain" ? "success" : "outline"}
+                    size="default"
+                    disabled={!plainOutput}
+                    onClick={() => copyText(plainOutput, "Plain text", "plain")}
+                  >
+                    {copiedKind === "plain" ? (
+                      <Check strokeWidth={2.5} aria-hidden="true" />
+                    ) : (
+                      <Copy strokeWidth={2} aria-hidden="true" />
+                    )}
+                    {copiedKind === "plain" ? "Copied plain" : "Copy plain"}
+                  </Button>
+                </div>
               </div>
-              <pre
-                id="preview"
-                role="region"
-                aria-labelledby="preview-label"
-                className={`min-h-64 flex-1 whitespace-pre-wrap break-words bg-card p-4 font-unicode text-base leading-relaxed sm:min-h-80 sm:p-5 ${
-                  styledOutput ? "text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                {styledOutput || "Paste or type a post to preview the converted text."}
-              </pre>
             </div>
 
-            <PostCheckPanel check={postCheck} />
+            <PostPreviewPane styledOutput={styledOutput} />
           </div>
 
-          <div className="flex flex-col gap-3 border-t-[3px] border-border bg-card p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4">
-            <p
-              className={`inline-flex items-start gap-2 rounded-[4px] border-[3px] border-border px-3 py-2 font-mono text-xs font-bold tabular-nums leading-snug ${
-                overLimit ? "bg-pink text-accent-ink" : "bg-secondary text-foreground"
-              }`}
-              role="status"
-            >
-              {overLimit ? (
-                <AlertTriangle className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
-              ) : null}
-              <span>
-                {count} / {LINKEDIN_POST_LIMIT} UTF-16 code units
-                {overLimit ? " — over the 3,000-character LinkedIn post limit." : ""}
-              </span>
-            </p>
-
-            <div className="flex flex-wrap gap-2">
-              <Button
-                type="button"
-                variant={copiedKind === "styled" ? "success" : "default"}
-                size="lg"
-                disabled={!styledOutput}
-                onClick={() => copyText(styledOutput, "Styled text", "styled")}
-              >
-                {copiedKind === "styled" ? (
-                  <Check strokeWidth={3} aria-hidden="true" />
-                ) : (
-                  <Copy strokeWidth={2.5} aria-hidden="true" />
-                )}
-                {copiedKind === "styled" ? "Copied styled" : "Copy styled"}
-              </Button>
-              <Button
-                type="button"
-                variant={copiedKind === "plain" ? "success" : "outline"}
-                size="lg"
-                disabled={!plainOutput}
-                onClick={() => copyText(plainOutput, "Plain text", "plain")}
-              >
-                {copiedKind === "plain" ? (
-                  <Check strokeWidth={3} aria-hidden="true" />
-                ) : (
-                  <Copy strokeWidth={2.5} aria-hidden="true" />
-                )}
-                {copiedKind === "plain" ? "Copied plain" : "Copy plain"}
-              </Button>
-            </div>
-          </div>
+          <PostCheckPanel check={postCheck} />
         </div>
 
         <p
