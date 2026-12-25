@@ -38,7 +38,7 @@ export default function SourcesMarquee() {
       <div className="section-container mb-3 flex flex-wrap items-center justify-between gap-2">
         <p
           id="sources-heading"
-          className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground"
+          className="font-mono text-xs font-bold text-muted-foreground"
         >
           Paste rich text or Markdown from (not affiliated with)
         </p>

@@ -60,7 +60,7 @@ const FAQSection = () => {
     >
       <div className="section-container">
         <div className="mb-8 max-w-2xl space-y-2">
-          <span className="inline-block rounded-[4px] border-[3px] border-border bg-pink px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-accent-ink">
+          <span className="inline-block rounded-[4px] border-[3px] border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
             FAQ
           </span>
           <h2
@@ -104,11 +104,11 @@ const FAQSection = () => {
           </Accordion.Root>
 
           <aside className="brutal-card bg-card p-6 lg:sticky lg:top-24">
-            <span className="inline-flex size-11 items-center justify-center rounded-[4px] border-[3px] border-border bg-blue text-blue-ink">
+            <span className="inline-flex size-10 items-center justify-center rounded-[4px] border-[3px] border-border bg-secondary text-foreground">
               <MessageSquareWarning
                 aria-hidden="true"
                 className="size-5"
-                strokeWidth={2.5}
+                strokeWidth={2}
               />
             </span>
             <h3 className="mt-4 font-display text-2xl font-extrabold leading-tight text-foreground">

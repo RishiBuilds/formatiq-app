@@ -42,7 +42,7 @@ export default function ProductTabsSection() {
     >
       <div className="section-container">
         <div className="mb-8 max-w-2xl space-y-3">
-          <span className="inline-block rounded-[4px] border-[3px] border-border bg-green px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-accent-ink">
+          <span className="inline-block rounded-[4px] border-[3px] border-border bg-card px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
             Inside Formatiq
           </span>
           <h2
@@ -109,7 +109,7 @@ export default function ProductTabsSection() {
                 </p>
               </div>
               <div className="rounded-[4px] border-[3px] border-border bg-background p-4 sm:p-5">
-                <p className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                <p className="mb-3 font-mono text-xs font-bold text-muted-foreground">
                   Sample input structure
                 </p>
                 <div className="space-y-3 text-sm leading-relaxed text-foreground sm:text-base">
@@ -209,7 +209,7 @@ export default function ProductTabsSection() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-[4px] border-[3px] border-border bg-background p-4">
-                  <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <p className="mb-2 font-mono text-xs font-bold text-muted-foreground">
                     Styled Unicode
                   </p>
                   <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-unicode text-xs leading-relaxed text-foreground sm:text-sm">
@@ -217,7 +217,7 @@ export default function ProductTabsSection() {
                   </pre>
                 </div>
                 <div className="rounded-[4px] border-[3px] border-border bg-background p-4">
-                  <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  <p className="mb-2 font-mono text-xs font-bold text-muted-foreground">
                     Plain text
                   </p>
                   <pre className="max-h-48 overflow-auto whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-foreground sm:text-sm">
