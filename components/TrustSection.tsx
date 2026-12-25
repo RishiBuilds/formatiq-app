@@ -13,7 +13,6 @@ type Step = {
   icon: LucideIcon;
   title: string;
   description: string;
-  badgeClass: string;
 };
 
 const STEPS: Step[] = [
@@ -22,21 +21,18 @@ const STEPS: Step[] = [
     title: "Paste",
     description:
       "Paste rich text from ChatGPT, Claude, Gemini or Notion, or type Markdown directly in the editor.",
-    badgeClass: "bg-yellow text-accent-ink",
   },
   {
     icon: Eye,
     title: "Check",
     description:
       "Review the converted Unicode preview, check the character count, and adjust emphasis or lists with the toolbar or shortcuts.",
-    badgeClass: "bg-blue text-blue-ink",
   },
   {
     icon: Copy,
     title: "Copy",
     description:
       "Copy the styled Unicode output or the plain-text version. Conversion runs in your browser and nothing is sent to a server.",
-    badgeClass: "bg-green text-accent-ink",
   },
 ];
 
@@ -92,14 +88,14 @@ export default function TrustSection() {
     >
       <div className="section-container">
         <div className="mb-8 max-w-2xl space-y-3">
-          <span className="inline-block rounded-[4px] border-[3px] border-border bg-blue px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-blue-ink">
+          <span className="inline-block rounded-[4px] border-[3px] border-border bg-secondary px-2.5 py-0.5 font-mono text-xs font-bold text-foreground">
             How it works
           </span>
           <h2
             id="how-it-works-heading"
-            className="text-balance font-display text-[clamp(1.75rem,3vw,2.5rem)] font-extrabold leading-[1.1] tracking-tight text-foreground"
+            className="text-balance font-display text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-tight text-foreground"
           >
-            Three steps. No account.
+            Three steps. No account
           </h2>
           <p className="text-pretty font-sans text-base leading-relaxed text-muted-foreground">
             Formatiq maps formatted text into Unicode characters deterministically
@@ -114,7 +110,7 @@ export default function TrustSection() {
               style={{ transform: `scaleX(${progress})` }}
             />
           </div>
-          <div className="mt-2 grid grid-cols-3 font-mono text-[11px] font-bold uppercase tracking-wider">
+          <div className="mt-2 grid grid-cols-3 font-mono text-xs font-semibold tabular-nums">
             {STEPS.map((step, i) => (
               <span
                 key={step.title}
@@ -129,41 +125,36 @@ export default function TrustSection() {
         </div>
 
         <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, description, badgeClass }, index) => {
+          {STEPS.map(({ icon: Icon, title, description }, index) => {
             const number = String(index + 1).padStart(2, "0");
-            const threshold = index * 0.28;
-            const localProgress = Math.max(
-              0,
-              Math.min(1, (progress - threshold) / 0.28),
-            );
             const isActive = index === activeIndex;
 
             return (
               <li
                 key={title}
-                style={{
-                  transform: `translateY(${((1 - localProgress) * 14).toFixed(1)}px)`,
-                  opacity: Number((0.68 + localProgress * 0.32).toFixed(2)),
-                }}
-                className={`brutal-card flex flex-col justify-between bg-card p-5 transition-[border-color,box-shadow] duration-200 motion-reduce:!transform-none motion-reduce:!opacity-100 sm:p-6 ${
-                  isActive ? "ring-2 ring-yellow ring-offset-2 ring-offset-background" : ""
+                className={`brutal-card flex flex-col justify-between bg-card p-5 transition-colors duration-200 sm:p-6 ${
+                  isActive ? "border-border ring-2 ring-yellow ring-offset-2 ring-offset-background" : ""
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span
-                      className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-[4px] border-[3px] border-border font-mono text-sm font-bold tabular-nums ${badgeClass}`}
+                      className={`inline-flex h-10 w-12 shrink-0 items-center justify-center rounded-[4px] border-[3px] border-border font-mono text-sm font-bold tabular-nums transition-colors duration-200 ${
+                        isActive
+                          ? "bg-yellow text-accent-ink"
+                          : "bg-secondary text-foreground"
+                      }`}
                     >
                       {number}
                     </span>
                     <Icon
-                      className="size-5 shrink-0 text-foreground"
-                      strokeWidth={2.5}
+                      className="size-5 shrink-0 text-muted-foreground"
+                      strokeWidth={2}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="mt-5 font-display text-2xl font-extrabold leading-tight text-foreground">
+                  <h3 className="mt-5 font-display text-2xl font-bold leading-tight text-foreground">
                     {title}
                   </h3>
 
@@ -176,10 +167,10 @@ export default function TrustSection() {
           })}
         </ol>
 
-        <p className="mt-6 inline-flex max-w-2xl items-start gap-2 rounded-[4px] border-[3px] border-border bg-secondary px-3.5 py-2.5 font-mono text-xs font-bold leading-relaxed text-foreground">
+        <p className="mt-6 inline-flex max-w-2xl items-start gap-2 rounded-[4px] border-[3px] border-border bg-secondary px-3.5 py-2.5 font-mono text-xs font-semibold leading-relaxed text-foreground">
           <AlertTriangle
             className="mt-0.5 size-4 shrink-0"
-            strokeWidth={2.5}
+            strokeWidth={2}
             aria-hidden="true"
           />
           <span>
