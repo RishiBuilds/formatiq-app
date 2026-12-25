@@ -47,7 +47,7 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Footer page links" className="space-y-2.5">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <h2 className="font-mono text-xs font-bold text-muted-foreground">
               On this page
             </h2>
             <ul className="flex flex-col items-start gap-1.5">
@@ -62,7 +62,7 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Footer project links" className="space-y-2.5">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <h2 className="font-mono text-xs font-bold text-muted-foreground">
               Project
             </h2>
             <ul className="flex flex-col items-start gap-1.5">
@@ -87,7 +87,7 @@ export function SiteFooter() {
         <div className="mt-8 border-t-[3px] border-border pt-6">
           <p
             aria-hidden="true"
-            className="chrome-wordmark select-none text-center font-display text-[clamp(3.25rem,17vw,12rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+            className="footer-wordmark select-none text-center font-display text-[clamp(3.25rem,17vw,12rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
           >
             Formatiq
           </p>

@@ -265,63 +265,31 @@
   --rx: 0deg;
   --ry: 0deg;
   transform-style: preserve-3d;
-  transition: transform 220ms var(--ease-out-strong), box-shadow 180ms var(--ease-out-strong);
+  transition: transform 220ms var(--ease-out-strong);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tilt-card:hover {
-    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-2px);
-    box-shadow: 8px 10px 0 var(--shadow-color);
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
   }
 }
 
-.chrome-wordmark {
-  background-image: linear-gradient(
-    180deg,
-    #111110 0%,
-    #52524c 28%,
-    #f5f3ea 48%,
-    #707068 52%,
-    #181816 74%,
-    #454540 100%
-  );
-  background-size: 100% 180%;
-  background-position: 50% 0%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-stroke: 2px var(--border);
-  filter: drop-shadow(4px 4px 0 var(--shadow-color));
-  transition: background-position 450ms var(--ease-out-strong);
+.footer-wordmark {
+  color: var(--foreground);
+  text-shadow: 4px 4px 0 var(--yellow);
 }
 
-.dark .chrome-wordmark {
-  background-image: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #b7b5aa 28%,
-    #2a2a26 48%,
-    #dcd9ce 52%,
-    #fffdf5 76%,
-    #8d8b80 100%
-  );
-  -webkit-text-stroke: 2px var(--border);
-  filter: drop-shadow(4px 4px 0 rgba(255, 214, 10, 0.9));
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .chrome-wordmark:hover {
-    background-position: 50% 100%;
-  }
+.dark .footer-wordmark {
+  color: var(--foreground);
+  text-shadow: 4px 4px 0 rgba(255, 214, 10, 0.85);
 }
 
 @media (max-width: 639px) {
-  .chrome-wordmark {
-    -webkit-text-stroke: 1.25px var(--border);
-    filter: drop-shadow(2px 2px 0 var(--shadow-color));
+  .footer-wordmark {
+    text-shadow: 2px 2px 0 var(--yellow);
   }
-  .dark .chrome-wordmark {
-    filter: drop-shadow(2px 2px 0 rgba(255, 214, 10, 0.85));
+  .dark .footer-wordmark {
+    text-shadow: 2px 2px 0 rgba(255, 214, 10, 0.85);
   }
 }
 
