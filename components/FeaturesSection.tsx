@@ -9,6 +9,7 @@ import {
   Strikethrough,
   Underline,
 } from "lucide-react";
+import { TiltCard } from "./TiltCard";
 
 const FORMAT_SAMPLES = [
   { icon: Bold, label: "Bold", before: "Launch", after: "𝗟𝗮𝘂𝗻𝗰𝗵" },
@@ -76,7 +77,10 @@ const FeaturesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <article className="flex flex-col justify-between rounded-[4px] border-[3px] border-black bg-[#fffdf5] p-5 text-black shadow-[6px_6px_0_#000] md:col-span-2 lg:row-span-2 lg:p-6">
+          <TiltCard
+            maxDeg={3.5}
+            className="flex flex-col justify-between rounded-[4px] border-[3px] border-black bg-[#fffdf5] p-5 text-black shadow-[6px_6px_0_#000] md:col-span-2 lg:row-span-2 lg:p-6"
+          >
             <div>
               <span className="inline-block rounded-[4px] border-2 border-black bg-[#ff5ca8] px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-black">
                 Formatting
@@ -114,12 +118,13 @@ const FeaturesSection = () => {
                 </li>
               ))}
             </ul>
-          </article>
+          </TiltCard>
 
           {SMALL_TILES.map(({ icon: Icon, title, description, detail, accent }) => (
-            <article
+            <TiltCard
               key={title}
-              className="flex flex-col justify-between rounded-[4px] border-[3px] border-black bg-[#fffdf5] p-5 text-black shadow-[6px_6px_0_#000] motion-safe:transition-[translate,box-shadow] motion-safe:duration-150 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[8px_10px_0_#000]"
+              maxDeg={5}
+              className="flex flex-col justify-between rounded-[4px] border-[3px] border-black bg-[#fffdf5] p-5 text-black shadow-[6px_6px_0_#000]"
             >
               <div>
                 <div className="flex items-center gap-2.5">
@@ -139,7 +144,7 @@ const FeaturesSection = () => {
               <p className="mt-4 rounded-[4px] border-2 border-black bg-[#f2efe4] px-2.5 py-1.5 font-mono text-xs font-bold">
                 {detail}
               </p>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </div>
