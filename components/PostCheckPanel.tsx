@@ -76,8 +76,8 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
             className="h-3 w-full overflow-hidden rounded-[2px] border-2 border-border bg-secondary"
           >
             <div
-              className={`h-full transition-[width] duration-150 ${BAR_COLORS[check.lengthStatus]}`}
-              style={{ width: `${check.percent}%` }}
+              className={`h-full w-full origin-left transition-[transform,background-color] duration-200 ease-[var(--ease-out-strong)] motion-reduce:transition-none ${BAR_COLORS[check.lengthStatus]}`}
+              style={{ transform: `scaleX(${check.percent / 100})` }}
             />
           </div>
           <p className="font-mono text-xs tabular-nums text-muted-foreground">
@@ -115,7 +115,14 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
         </dl>
 
         <ul className="space-y-1.5 border-t-2 border-border pt-3 text-xs leading-snug lg:border-s-2 lg:border-t-0 lg:ps-5 lg:pt-0">
-          <li className="flex items-start gap-2 text-foreground">
+          <li
+            key={check.firstLineStatus === "warn" ? "line-warn" : "line-normal"}
+            className={`flex items-start gap-2 text-foreground ${
+              check.firstLineStatus === "warn"
+                ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200"
+                : ""
+            }`}
+          >
             {check.firstLineStatus === "warn" ? (
               <AlertTriangle
                 className="mt-0.5 size-4 shrink-0 text-foreground"
@@ -144,7 +151,14 @@ export function PostCheckPanel({ check }: PostCheckPanelProps) {
             </span>
           </li>
 
-          <li className="flex items-start gap-2 text-foreground">
+          <li
+            key={check.hasStyledUnicode ? "unicode-warn" : "unicode-clean"}
+            className={`flex items-start gap-2 text-foreground ${
+              check.hasStyledUnicode
+                ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-200"
+                : ""
+            }`}
+          >
             {check.hasStyledUnicode ? (
               <AlertTriangle
                 className="mt-0.5 size-4 shrink-0 text-foreground"
