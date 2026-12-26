@@ -23,7 +23,7 @@ const HeroSection = () => {
       className="flex min-h-[calc(100svh-4rem)] flex-col justify-start border-b-[3px] border-border bg-background pb-8 pt-6 lg:pb-10 lg:pt-8"
     >
       <div className="section-container">
-        <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-4 motion-safe:duration-500">
+        <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
           <h1
             id="hero-heading"
             className="text-balance font-display text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground"
@@ -93,7 +93,7 @@ const HeroSection = () => {
                 tabIndex={0}
                 aria-labelledby="hero-mini-output-label"
                 aria-live="polite"
-                className="min-h-32 w-full flex-1 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border-[3px] border-border bg-card p-3 font-unicode text-sm leading-relaxed text-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="min-h-32 w-full flex-1 overflow-auto whitespace-pre-wrap break-words rounded-[4px] border-[3px] border-border bg-card p-3 font-unicode text-sm leading-relaxed text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300 motion-safe:delay-150 motion-safe:fill-mode-both focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {miniOutput || "Converted text appears here as you type."}
               </pre>
