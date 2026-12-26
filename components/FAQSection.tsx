@@ -90,7 +90,7 @@ const FAQSection = () => {
                     {faq.question}
                     <Plus
                       aria-hidden="true"
-                      className="size-6 shrink-0 motion-safe:transition-transform motion-safe:duration-300 group-data-[state=open]:rotate-45"
+                      className="size-6 shrink-0 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-[var(--ease-out-strong)] group-data-[state=open]:rotate-45"
                     />
                   </Accordion.Trigger>
                 </Accordion.Header>
