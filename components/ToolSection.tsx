@@ -50,7 +50,9 @@ import {
   undoHistory,
   type HistoryState,
 } from "@/lib/editor/history";
-import { plainTextToHtml, sanitizeHtml } from "@/lib/editor/sanitize";
+import { markdownToHtml } from "@/lib/editor/markdown-html";
+import { restoreCaretOffset, saveCaretOffset } from "@/lib/editor/caret";
+import { sanitizeHtml } from "@/lib/editor/sanitize";
 import { analyzePost } from "@/lib/editor/post-check";
 import { EmojiPicker } from "@/components/EmojiPicker";
 import { PostCheckPanel } from "@/components/PostCheckPanel";
@@ -158,7 +160,11 @@ export default function ToolSection() {
     if (!el) return;
     const html = sanitizeHtml(el.innerHTML);
     if (el.innerHTML !== html) {
+      const caret = saveCaretOffset(el);
       el.innerHTML = html;
+      if (caret !== null) {
+        restoreCaretOffset(el, caret);
+      }
     }
     setHistory((current) => pushHistory(current ?? createHistory(draft.html), html));
     persist(html);
@@ -176,7 +182,7 @@ export default function ToolSection() {
     event.preventDefault();
     const html = event.clipboardData.getData("text/html");
     const text = event.clipboardData.getData("text/plain");
-    const clean = html.trim() ? sanitizeHtml(html) : plainTextToHtml(text);
+    const clean = html.trim() ? sanitizeHtml(html) : sanitizeHtml(markdownToHtml(text));
     if (editorRef.current) {
       insertHtmlAtCursor(editorRef.current, clean);
       syncFromEditor();
