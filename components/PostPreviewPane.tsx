@@ -333,10 +333,11 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
 
       <div className="flex flex-1 flex-col items-center justify-start bg-secondary/50 p-3 sm:p-5">
         <article
+          key={mode}
           id="preview"
           role="region"
           aria-labelledby="preview-label"
-          className={`w-full overflow-hidden rounded-[8px] border border-border/20 bg-card text-card-foreground shadow-sm transition-[max-width] duration-200 ${PREVIEW_MAX_WIDTH[mode]}`}
+          className={`w-full overflow-hidden rounded-[8px] border border-border/20 bg-card text-card-foreground shadow-sm motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150 ${PREVIEW_MAX_WIDTH[mode]}`}
         >
           <div className="flex items-start gap-2.5 p-3.5 pb-2">
             {!imgFailed && profile.photoUrl ? (
@@ -375,6 +376,7 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
 
           <div className="px-3.5 pb-3 pt-1">
             <div
+              key={expanded ? "expanded" : "clamped"}
               ref={bodyRef}
               style={
                 expanded
@@ -386,7 +388,7 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
                       overflow: "hidden",
                     }
               }
-              className="whitespace-pre-wrap break-words font-unicode text-sm leading-relaxed text-foreground"
+              className="whitespace-pre-wrap break-words font-unicode text-sm leading-relaxed text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150"
             >
               {displayText}
             </div>
