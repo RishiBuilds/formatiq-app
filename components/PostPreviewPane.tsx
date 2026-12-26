@@ -23,6 +23,7 @@ import {
 import {
   getPreviewLineLimit,
   isOverflowingHeight,
+  isOverflowingUnclamped,
   PREVIEW_MAX_WIDTH,
   type PreviewMode,
 } from "@/lib/editor/preview";
@@ -100,18 +101,19 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
 
   useEffect(() => {
     const el = bodyRef.current;
-    if (!el || expanded || !displayText) {
+    if (!el || !displayText) {
       return;
     }
 
     const measure = () => {
-      if (!bodyRef.current) return;
-      setIsOverflowing(
-        isOverflowingHeight(
-          bodyRef.current.scrollHeight,
-          bodyRef.current.clientHeight,
-        ),
-      );
+      const node = bodyRef.current;
+      if (!node) return;
+      if (expanded) {
+        const lineHeight = parseFloat(window.getComputedStyle(node).lineHeight) || 22;
+        setIsOverflowing(isOverflowingUnclamped(node.scrollHeight, lineHeight, lineLimit));
+      } else {
+        setIsOverflowing(isOverflowingHeight(node.scrollHeight, node.clientHeight));
+      }
     };
 
     const rafId = window.requestAnimationFrame(measure);
@@ -122,7 +124,7 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
       window.cancelAnimationFrame(rafId);
       observer.disconnect();
     };
-  }, [displayText, mode, expanded]);
+  }, [displayText, mode, expanded, lineLimit]);
 
   const openEditor = () => {
     setDraftName(profile.name);
@@ -182,7 +184,7 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
   };
 
   const initials = getInitials(profile.name);
-  const showMoreButton = Boolean(displayText) && (isOverflowing || expanded);
+  const showMoreButton = Boolean(displayText) && isOverflowing;
 
   return (
     <div className="flex min-w-0 flex-col">
@@ -338,6 +340,7 @@ export function PostPreviewPane({ styledOutput }: PostPreviewPaneProps) {
         >
           <div className="flex items-start gap-2.5 p-3.5 pb-2">
             {!imgFailed && profile.photoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={profile.photoUrl}
                 alt={`${profile.name} avatar`}
