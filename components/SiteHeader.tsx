@@ -140,7 +140,7 @@ export function SiteHeader() {
         id="mobile-nav"
         aria-label="Mobile"
         hidden={!menuOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y-[3px] border-border bg-background motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 md:hidden"
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y-[3px] border-border bg-background motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-2 motion-safe:duration-200 md:hidden"
       >
         <div className="section-container flex flex-col gap-3 py-4">
           {NAV_LINKS.map(({ id, label }) => (
