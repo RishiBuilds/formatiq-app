@@ -233,7 +233,7 @@ export default function ToolSection() {
       setStatus({ text: `${label} copied.`, tone: "success" });
       setCopiedKind(kind);
       if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = setTimeout(() => setCopiedKind(null), 1800);
+      copyTimerRef.current = setTimeout(() => setCopiedKind(null), 2000);
       toast.success(`${label} copied.`);
     } catch {
       const text = "Clipboard is blocked. Select the preview text and copy it manually.";
@@ -465,13 +465,19 @@ export default function ToolSection() {
                     size="default"
                     disabled={!styledOutput}
                     onClick={() => copyText(styledOutput, "Styled text", "styled")}
+                    className="min-w-[8.75rem]"
                   >
-                    {copiedKind === "styled" ? (
-                      <Check strokeWidth={2.5} aria-hidden="true" />
-                    ) : (
-                      <Copy strokeWidth={2} aria-hidden="true" />
-                    )}
-                    {copiedKind === "styled" ? "Copied styled" : "Copy styled"}
+                    <span
+                      key={copiedKind === "styled" ? "copied" : "copy"}
+                      className="inline-flex items-center gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-150"
+                    >
+                      {copiedKind === "styled" ? (
+                        <Check strokeWidth={2.5} aria-hidden="true" />
+                      ) : (
+                        <Copy strokeWidth={2} aria-hidden="true" />
+                      )}
+                      {copiedKind === "styled" ? "Copied styled" : "Copy styled"}
+                    </span>
                   </Button>
                   <Button
                     type="button"
@@ -479,13 +485,19 @@ export default function ToolSection() {
                     size="default"
                     disabled={!plainOutput}
                     onClick={() => copyText(plainOutput, "Plain text", "plain")}
+                    className="min-w-[8.25rem]"
                   >
-                    {copiedKind === "plain" ? (
-                      <Check strokeWidth={2.5} aria-hidden="true" />
-                    ) : (
-                      <Copy strokeWidth={2} aria-hidden="true" />
-                    )}
-                    {copiedKind === "plain" ? "Copied plain" : "Copy plain"}
+                    <span
+                      key={copiedKind === "plain" ? "copied" : "copy"}
+                      className="inline-flex items-center gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-150"
+                    >
+                      {copiedKind === "plain" ? (
+                        <Check strokeWidth={2.5} aria-hidden="true" />
+                      ) : (
+                        <Copy strokeWidth={2} aria-hidden="true" />
+                      )}
+                      {copiedKind === "plain" ? "Copied plain" : "Copy plain"}
+                    </span>
                   </Button>
                 </div>
               </div>
