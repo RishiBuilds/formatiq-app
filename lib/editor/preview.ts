@@ -18,6 +18,15 @@ export function isOverflowingHeight(
   return scrollHeight > clientHeight + tolerance;
 }
 
+export function isOverflowingUnclamped(
+  scrollHeight: number,
+  lineHeight: number,
+  lineLimit: number,
+  tolerance = 4,
+): boolean {
+  return scrollHeight > lineHeight * lineLimit + tolerance;
+}
+
 export function getPreviewLineLimit(mode: PreviewMode): number {
   return PREVIEW_LINE_LIMITS[mode];
 }
