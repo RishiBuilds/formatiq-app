@@ -39,11 +39,31 @@ const STEPS: Step[] = [
 export default function TrustSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(1);
+  const [revealed, setRevealed] = useState(true);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) {
       return;
+    }
+
+    const sectionEl = sectionRef.current;
+    let observer: IntersectionObserver | undefined;
+    if (sectionEl) {
+      const rect = sectionEl.getBoundingClientRect();
+      if (rect.top > window.innerHeight) {
+        setRevealed(false);
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries[0]?.isIntersecting) {
+              setRevealed(true);
+              observer?.disconnect();
+            }
+          },
+          { threshold: 0.12 },
+        );
+        observer.observe(sectionEl);
+      }
     }
 
     let rafId = 0;
@@ -71,6 +91,7 @@ export default function TrustSection() {
     window.addEventListener("resize", onScroll, { passive: true });
 
     return () => {
+      observer?.disconnect();
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -132,7 +153,10 @@ export default function TrustSection() {
             return (
               <li
                 key={title}
-                className={`brutal-card flex flex-col justify-between bg-card p-5 transition-colors duration-200 sm:p-6 ${
+                style={{ transitionDelay: revealed ? `${index * 50}ms` : "0ms" }}
+                className={`brutal-card flex flex-col justify-between bg-card p-5 transition-[opacity,transform,border-color,box-shadow] duration-250 ease-[var(--ease-out-strong)] motion-reduce:!opacity-100 motion-reduce:!transform-none sm:p-6 ${
+                  revealed ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+                } ${
                   isActive ? "border-border ring-2 ring-yellow ring-offset-2 ring-offset-background" : ""
                 }`}
               >
