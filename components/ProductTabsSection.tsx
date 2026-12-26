@@ -94,7 +94,7 @@ export default function ProductTabsSection() {
 
           <Tabs.Content
             value="editor"
-            className="p-5 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
+            className="p-5 motion-safe:data-[state=active]:animate-in motion-safe:data-[state=active]:fade-in motion-safe:data-[state=active]:slide-in-from-bottom-1 motion-safe:data-[state=active]:duration-150 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
           >
             <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
               <div className="space-y-3">
@@ -140,7 +140,7 @@ export default function ProductTabsSection() {
 
           <Tabs.Content
             value="preview"
-            className="p-5 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
+            className="p-5 motion-safe:data-[state=active]:animate-in motion-safe:data-[state=active]:fade-in motion-safe:data-[state=active]:slide-in-from-bottom-1 motion-safe:data-[state=active]:duration-150 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
           >
             <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
               <div className="space-y-3">
@@ -165,7 +165,7 @@ export default function ProductTabsSection() {
 
           <Tabs.Content
             value="copy"
-            className="p-5 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
+            className="p-5 motion-safe:data-[state=active]:animate-in motion-safe:data-[state=active]:fade-in motion-safe:data-[state=active]:slide-in-from-bottom-1 motion-safe:data-[state=active]:duration-150 focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring sm:p-7"
           >
             <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center">
               <div className="space-y-4">
