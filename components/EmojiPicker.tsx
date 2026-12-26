@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Popover } from "radix-ui";
 import { Smile } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -38,6 +38,7 @@ type EmojiPickerProps = {
 
 export function EmojiPicker({ onSelect }: EmojiPickerProps) {
   const [open, setOpen] = useState(false);
+  const pickedRef = useRef(false);
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
@@ -59,6 +60,12 @@ export function EmojiPicker({ onSelect }: EmojiPickerProps) {
           align="start"
           sideOffset={8}
           aria-label="Emoji picker"
+          onCloseAutoFocus={(event) => {
+            if (pickedRef.current) {
+              event.preventDefault();
+              pickedRef.current = false;
+            }
+          }}
           className="z-50 w-64 rounded-[4px] border-[3px] border-border bg-popover p-2.5 text-popover-foreground shadow-[4px_4px_0_var(--shadow-color)]"
         >
           <p className="mb-2 font-mono text-xs font-bold text-muted-foreground">
@@ -72,6 +79,7 @@ export function EmojiPicker({ onSelect }: EmojiPickerProps) {
                 aria-label={`Insert ${label} emoji`}
                 title={label}
                 onClick={() => {
+                  pickedRef.current = true;
                   onSelect(char);
                   setOpen(false);
                 }}
