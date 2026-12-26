@@ -66,9 +66,10 @@ export function EmojiPicker({ onSelect }: EmojiPickerProps) {
               pickedRef.current = false;
             }
           }}
-          className="z-50 w-64 rounded-[4px] border-[3px] border-border bg-popover p-2.5 text-popover-foreground shadow-[4px_4px_0_var(--shadow-color)]"
+          style={{ transformOrigin: "var(--radix-popover-content-transform-origin)" }}
+          className="z-50 w-64 rounded-[4px] border-[3px] border-border bg-popover p-2.5 text-popover-foreground shadow-[4px_4px_0_var(--shadow-color)] motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:fade-in motion-safe:data-[state=open]:zoom-in-95 motion-safe:data-[state=open]:duration-150 motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out motion-safe:data-[state=closed]:zoom-out-95 motion-safe:data-[state=closed]:duration-120"
         >
-          <p className="mb-2 font-mono text-xs font-bold text-muted-foreground">
+          <p className="mb-2 text-sm font-semibold text-muted-foreground">
             Insert emoji
           </p>
           <div className="grid grid-cols-6 gap-1">
