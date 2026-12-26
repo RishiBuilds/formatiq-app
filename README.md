@@ -67,15 +67,15 @@
   <tr>
     <td width="33%" valign="top">
       <b>Rich paste</b><br />
-      <sub>Pasted HTML (sanitised first) or Markdown</sub>
+      <sub>HTML (safe inline CSS mapped to semantic tags) or Markdown</sub>
     </td>
     <td width="33%" valign="top">
       <b>Formatting</b><br />
-      <sub>Bold, italic, underline, strikethrough and nested lists</sub>
+      <sub>Bold, italic, underline, strikethrough, lists and checklists</sub>
     </td>
     <td width="33%" valign="top">
-      <b>Mini converter</b><br />
-      <sub>Try Markdown without touching your draft</sub>
+      <b>Post preview</b><br />
+      <sub>LinkedIn-style card, mobile/desktop toggle, <code>...more</code> and local profile edit</sub>
     </td>
   </tr>
   <tr>
@@ -89,13 +89,13 @@
     </td>
     <td width="33%" valign="top">
       <b>Two copy modes</b><br />
-      <sub>Styled Unicode or plain text</sub>
+      <sub>Styled Unicode or plain text with fixed-width feedback</sub>
     </td>
   </tr>
   <tr>
     <td width="33%" valign="top">
       <b>Editor &amp; history</b><br />
-      <sub>Toolbar, shortcuts, undo and redo</sub>
+      <sub>Toolbar, emoji picker, shortcuts, undo, redo and clear formatting</sub>
     </td>
     <td width="33%" valign="top">
       <b>Local drafts</b><br />
@@ -103,7 +103,7 @@
     </td>
     <td width="33%" valign="top">
       <b>Themes &amp; motion</b><br />
-      <sub>Scroll steps, reduced-motion support, light and dark themes</sub>
+      <sub>Light and dark themes, subtle transitions, reduced-motion support</sub>
     </td>
   </tr>
 </table>
@@ -123,7 +123,7 @@ flowchart LR
 <details>
 <summary>Conversion details</summary>
 
-- **Parse:** Pasted HTML is parsed via `DOMParser`; otherwise Markdown is parsed from plain text (`lib/convert/parse-html.ts`, `lib/convert/parse-markdown.ts`).
+- **Sanitise & parse:** Pasted HTML is sanitised by mapping safe inline CSS (`font-weight`, `font-style`, `text-decoration`) to semantic tags without keeping raw `style` attributes (`lib/editor/sanitize.ts`). Plain-text Markdown pastes are converted to escaped editor HTML (`lib/editor/markdown-html.ts`).
 - **Protect:** URLs, emails, `@mentions`, `#hashtags`, emoji and non-Latin graphemes are skipped (`lib/convert/protect.ts`).
 - **Convert:** Latin letters and digits are mapped to Unicode lookalikes for bold, italic and bold italic. Underline (`U+0332`) and strikethrough (`U+0336`) use combining marks (`lib/convert/unicode.ts`).
 - **Lists & fallbacks:** Lists render as `•` or `1.` markers with two-space nesting. Headings, code blocks and tables fall back to plain text (`lib/convert/render.ts`).
@@ -180,7 +180,7 @@ Open `http://localhost:3000`.
 > [!NOTE]
 > Conversion runs locally in your browser. Pasted content is not sent to a server.
 
-Drafts are stored in `localStorage` on your current browser and device. Use **Clear** in the workbench to delete the saved draft and empty the editor.
+Drafts and optional custom preview profile details (name, headline, and photo resized locally to `256px`) are stored in `localStorage` on your current browser and device only. Use **Clear** in the workbench to delete the saved draft, or **Reset** in **Edit profile** to restore defaults.
 
 <details>
 <summary>Limitations</summary>
