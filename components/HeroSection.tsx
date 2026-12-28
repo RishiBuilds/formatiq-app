@@ -24,11 +24,15 @@ const HeroSection = () => {
     >
       <div className="section-container">
         <div className="mx-auto max-w-4xl text-center motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
+          <span className="mb-3 inline-flex items-center rounded-[4px] border-2 border-border bg-green px-3 py-1 font-mono text-xs font-bold text-accent-ink shadow-[3px_3px_0_var(--shadow-color)]">
+            Free · Private · No sign-up
+          </span>
+
           <h1
             id="hero-heading"
             className="text-balance font-display text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.03] tracking-[-0.035em] text-foreground"
           >
-            Format your post for LinkedIn
+            Make your LinkedIn post stand out
           </h1>
 
           <p className="mx-auto mt-3 max-w-[54ch] text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
